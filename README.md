@@ -22,7 +22,8 @@ Draft redesign of the homepage of South Bihar Power Distribution Company Ltd (ht
 1. Connect the quick-pay "Continue" button to the real bill-payment page (it shows a demo message now).
 2. Replace "Last updated: [date]" in the footer.
 3. If hosted on sbpdcl.co.in, the logo can point to `Images/SBLogo.jpg` instead of the full address.
-4. Check the three unlabelled Archive links (Google Sheet, bit.ly link, a.pdf).
+4. Check the unlabelled `a.pdf` link in the SBPDCL Archive.
+6. APAR portal (apar.bsphcl.co.in) was returning a server error (502) on 10 Dec 2026 — check with BSPHCL IT.
 5. Set the server to open `index.html` as the home page.
 
 ## North Bihar (NBPDCL)
