@@ -18,16 +18,21 @@ a{color:#0b6b5c}a:hover{color:#08473d}
 .tile{transition:transform .18s ease,box-shadow .18s ease}.tile:hover{transform:translateY(-3px)}
 .lnk:hover{color:#0b6b5c !important;text-decoration:underline !important}
 input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !important}
+.sm:hover{background:#f2f7f5 !important}.smk:hover{background:#f2f7f5;color:#0b6b5c !important}
+.side-toggle{display:none}
+@media (max-width:899px){.side{flex:1 1 100% !important;padding:16px 16px 0 !important}.side-toggle{display:flex}.side-body.closed{display:none}}
 .hd{font-family:'IBM Plex Sans','IBM Plex Sans Devanagari',sans-serif;font-weight:600 !important;letter-spacing:-0.3px}
 </style>
-<noscript><style>#app{display:none}</style></noscript>
+<style>
+@media (min-width:900px){.side>div{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}.side{align-self:stretch}}
+</style>
 </head>
 <body>
 <template id="page-template"><div style="font-family: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, sans-serif; color: #14232b; background: #f6f8f7; min-height: 100vh">
 
 <!-- Helpline band -->
 <div style="background: #fff6d9; border-bottom: 1px solid #f4dd8f; font-size: 15px">
-<div style="max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center">
+<div style="max-width: 1360px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center">
 <div style="display: flex; gap: 8px; align-items: center">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="#f4b000" stroke="#8a5a00" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
 <span style="color: #4a3b10">{{t.helpTop}} <a href="tel:1912" style="color: #14232b; font-weight: 700; text-decoration: none">1912</a> · <a href="tel:18002022813" style="color: #14232b; font-weight: 700; text-decoration: none">1800-202-2813</a></span>
@@ -41,7 +46,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 
 <!-- Header -->
 <header style="background: #ffffff; border-bottom: 1px solid #e3e9e7">
-<div style="max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center">
 <a href="#top" style="display: flex; gap: 14px; align-items: center; text-decoration: none">
 <img src="https://www.sbpdcl.co.in/Images/SBLogo.jpg" alt="SBPDCL logo" width="64" height="64" style="width: 64px; height: 64px; object-fit: contain; border-radius: 12px; background: #ffffff; border: 1px solid #e3e9e7; padding: 4px; box-sizing: border-box">
 <div>
@@ -61,8 +66,55 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 </header>
 
+<!-- Page body: left menu + main -->
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start">
+
+<!-- Left menu -->
+<aside class="side" aria-label="Site menu" style="flex: 0 0 280px; box-sizing: border-box; padding: 20px 0 0 20px">
+<div style="background: #ffffff; border: 1px solid #e3e9e7; border-radius: 22px; padding: 10px; box-shadow: 0 16px 36px -28px rgba(11, 77, 67, 0.35)">
+<button type="button" class="side-toggle" onClick="{{toggleMenu}}" aria-expanded="{{menuExp}}" style="width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; border-radius: 14px; background: #e3f3ee; color: #0b4d43; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+<span style="display: inline-flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b6b5c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>{{t.menuBtn}}</span>
+<span style="font-size: 13px; font-weight: 600; color: #0b6b5c">{{menuHint}}</span>
+</button>
+<div class="side-body {{menuCls}}">
+<a href="https://wss.sbpdcl.co.in/surrender/" style="display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; padding: 12px 14px; border-radius: 14px; background: #fff4cf; color: #4a3b10; text-decoration: none; font-weight: 700; font-size: 15px">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 10px; background: #ffc531; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14232b" stroke-width="2.2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+<span style="flex: 1">Give It Up for Bihar</span><span aria-hidden="true">→</span></a>
+<div style="padding: 8px 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #5b6a73">{{t.menuTitle}}</div>
+<nav aria-label="{{t.menuTitle}}">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<li>
+<sc-if value="{{m.hasKids}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="sm" onClick="{{m.toggle}}" aria-expanded="{{m.exp}}" style="{{m.rowStyle}}">
+<span style="{{m.dotStyle}}"></span>
+<span style="flex: 1">{{m.label}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6a73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{m.chev}}"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+<sc-if value="{{m.open}}" hint-placeholder-val="{{ false }}">
+<ul style="list-style: none; margin: 2px 0 8px; padding: 0 0 0 26px; display: flex; flex-direction: column; gap: 1px">
+<sc-for list="{{m.kids}}" as="k" hint-placeholder-count="3">
+<li><a class="smk" href="{{k.href}}" style="display: block; padding: 8px 12px; border-radius: 10px; font-size: 14px; color: #3d4d57; text-decoration: none; line-height: 1.35">{{k.label}}</a></li>
+</sc-for>
+</ul>
+</sc-if>
+</sc-if>
+<sc-if value="{{m.noKids}}" hint-placeholder-val="{{ false }}">
+<a class="sm" href="{{m.href}}" style="{{m.rowStyle}}"><span style="{{m.dotStyle}}"></span><span style="flex: 1">{{m.label}}</span></a>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</nav>
+</div>
+</div>
+</aside>
+
+<!-- Main column -->
+<main style="flex: 999 1 560px; min-width: 0">
+
 <!-- Hero -->
-<section id="top" style="position: relative; overflow: hidden; background: #eaf5f1">
+<section id="top" style="position: relative; overflow: hidden; background: #eaf5f1; margin: 20px 20px 0; border-radius: 24px; border: 1px solid #d6e6e0">
 <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 160px">
 <g fill="none" stroke="#9cc9bc" stroke-width="2" stroke-linejoin="round">
 <path d="M90 160 L120 40 L150 160 M100 120 L140 120 M108 88 L132 88 M95 52 L145 52 M120 40 L120 30"/>
@@ -75,8 +127,8 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </g>
 <circle cx="760" cy="83" r="6" fill="#f4b000"/>
 </svg>
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 48px 20px 120px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 440px; min-width: 0">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 120px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
 <div style="display: inline-flex; gap: 6px; align-items: center; background: #ffffff; border: 1px solid #cfe4dd; border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 14px; font-weight: 600; color: #0b6b5c; margin-bottom: 16px">
 <span style="width: 8px; height: 8px; border-radius: 50%; background: #16a34a"></span>{{t.kicker}}
 </div>
@@ -88,7 +140,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <a href="#app" style="background: #ffffff; border: 1.5px solid #0b6b5c; color: #0b6b5c; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">{{t.getApp}}</a>
 </div>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; background: #ffffff; border: 1px solid #d6e6e0; border-radius: 22px; padding: 26px; box-sizing: border-box; box-shadow: 0 18px 40px -24px rgba(11, 77, 67, 0.35)">
+<div style="flex: 1 1 340px; min-width: 0; background: #ffffff; border: 1px solid #d6e6e0; border-radius: 22px; padding: 26px; box-sizing: border-box; box-shadow: 0 18px 40px -24px rgba(11, 77, 67, 0.35)">
 <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px">
 <div style="width: 44px; height: 44px; border-radius: 12px; background: #e3f3ee; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b6b5c" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
 <div>
@@ -167,7 +219,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <p style="margin: 4px 0 0; font-size: 16px; color: #50606b">{{t.svcSub}}</p>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
 <sc-for list="{{tiles}}" as="tile" hint-placeholder-count="6">
 <button type="button" class="tile" onClick="{{tile.pick}}" style="{{tile.style}}">
 <div style="width: 52px; height: 52px; border-radius: 16px; background: {{tile.tint}}; display: flex; align-items: center; justify-content: center">
@@ -253,9 +305,12 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 </section>
 
+</main>
+</div>
+
 <!-- Footer -->
 <footer id="footer" style="background: #ffffff; border-top: 1px solid #e3e9e7">
-<div style="max-width: 1200px; margin: 0 auto; padding: 36px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 24px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 24px">
 <sc-for list="{{cols}}" as="c" hint-placeholder-count="7">
 <div>
 <h3 class="hd" style="{{c.hStyle}}">{{c.head}}</h3>
@@ -267,7 +322,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 </sc-for>
 </div>
-<div style="max-width: 1200px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid #edf1f0; font-size: 13px; color: #5b6a73; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid #edf1f0; font-size: 13px; color: #5b6a73; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
 <span>© South Bihar Power Distribution Company Ltd · Vidyut Bhawan, Patna</span>
 <span>{{t.updated}}</span>
 </div>
@@ -281,14 +336,13 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
     constructor(props) { this.props = props || {}; this.state = {}; }
     setState(p) { Object.assign(this.state, p); render(); }
   }
-  window.DCLogic = DCLogic;
   class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: "en", panel: "pay", ca: "", payMsg: "" }; }
+  constructor(p) { super(p); this.state = { openG: {}, menuOpen: false, lang: "en", panel: "pay", ca: "", payMsg: "" }; }
   renderVals() {
     const L = this.state.lang;
     const T = {
       hi: {
-        helpTop: "बिजली गुल या शिकायत? 24×7 टोल-फ्री:", gbKick: "Give It Up for Bihar अभियान", gbTitleA: "बिहार के विकास में", gbTitleB: "योगदान करें", gbBox: "आपका योगदान बिहार की विद्युत अवसंरचना को सुदृढ़ बनाने तथा सभी उपभोक्ताओं के लिए विद्युत सेवाओं की समावेशी उपलब्धता सुनिश्चित करने में सहायक हो सकता है।", gbBody: "125 यूनिट निःशुल्क बिजली सब्सिडी को स्वेच्छा से छोड़कर बिहार के ऊर्जा क्षेत्र को अधिक सुदृढ़, टिकाऊ एवं समावेशी बनाने में अपना योगदान दें।", gbNote: "आइए, मिलकर एक सशक्त बिहार के निर्माण में अपना योगदान दें।", kicker: "24×7 ऑनलाइन सेवाएँ", selTag: "चुना गया", contactTitle: "मदद चाहिए?", contactSub: "हमारी टीम 24 घंटे, सातों दिन उपलब्ध है।", cTollLbl: "टोल-फ्री शिकायत", cTwLbl: "एक्स (ट्विटर) पर शिकायत", cAppLbl: "ऐप से शिकायत", langLabel: "भाषा:",
+        helpTop: "बिजली गुल या शिकायत? 24×7 टोल-फ्री:", menuTitle: "मेन्यू", menuBtn: "मेन्यू", mOpen: "खोलें", mClose: "बंद करें", gbKick: "Give It Up for Bihar अभियान", gbTitleA: "बिहार के विकास में", gbTitleB: "योगदान करें", gbBox: "आपका योगदान बिहार की विद्युत अवसंरचना को सुदृढ़ बनाने तथा सभी उपभोक्ताओं के लिए विद्युत सेवाओं की समावेशी उपलब्धता सुनिश्चित करने में सहायक हो सकता है।", gbBody: "125 यूनिट निःशुल्क बिजली सब्सिडी को स्वेच्छा से छोड़कर बिहार के ऊर्जा क्षेत्र को अधिक सुदृढ़, टिकाऊ एवं समावेशी बनाने में अपना योगदान दें।", gbNote: "आइए, मिलकर एक सशक्त बिहार के निर्माण में अपना योगदान दें।", kicker: "24×7 ऑनलाइन सेवाएँ", selTag: "चुना गया", contactTitle: "मदद चाहिए?", contactSub: "हमारी टीम 24 घंटे, सातों दिन उपलब्ध है।", cTollLbl: "टोल-फ्री शिकायत", cTwLbl: "एक्स (ट्विटर) पर शिकायत", cAppLbl: "ऐप से शिकायत", langLabel: "भाषा:",
         brand: "साउथ बिहार पावर डिस्ट्रीब्यूशन कंपनी लिमिटेड", brandSub: "बिहार सरकार का उपक्रम",
         nav1: "उपभोक्ता सेवाएँ", nav2: "सूचनाएँ", nav3: "टेंडर", nav4: "हमारे बारे में", nav5: "संपर्क",
         heroTitle: "बिजली की हर सेवा, एक ही जगह", heroSub: "बिल भरें, शिकायत दर्ज करें, नया कनेक्शन लें — घर बैठे, बिना दफ़्तर गए।",
@@ -312,7 +366,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
         updated: "अंतिम अद्यतन: [तिथि]"
       },
       en: {
-        helpTop: "Power cut or complaint? 24×7 toll-free:", gbKick: "Give It Up for Bihar campaign", gbTitleA: "Contribute to Bihar's", gbTitleB: "development", gbBox: "Your contribution can help strengthen Bihar's power infrastructure and ensure inclusive access to electricity services for all consumers.", gbBody: "Voluntarily give up your 125 units free electricity subsidy and help make Bihar's power sector stronger, sustainable and inclusive.", gbNote: "Together, let's build a stronger Bihar.", kicker: "24×7 online services", selTag: "Selected", contactTitle: "Need help?", contactSub: "Our team is available 24 hours, all seven days.", cTollLbl: "Toll-free complaints", cTwLbl: "Complaints on X (Twitter)", cAppLbl: "Complaints in the app", langLabel: "Language:",
+        helpTop: "Power cut or complaint? 24×7 toll-free:", menuTitle: "Menu", menuBtn: "Menu", mOpen: "Open", mClose: "Close", gbKick: "Give It Up for Bihar campaign", gbTitleA: "Contribute to Bihar's", gbTitleB: "development", gbBox: "Your contribution can help strengthen Bihar's power infrastructure and ensure inclusive access to electricity services for all consumers.", gbBody: "Voluntarily give up your 125 units free electricity subsidy and help make Bihar's power sector stronger, sustainable and inclusive.", gbNote: "Together, let's build a stronger Bihar.", kicker: "24×7 online services", selTag: "Selected", contactTitle: "Need help?", contactSub: "Our team is available 24 hours, all seven days.", cTollLbl: "Toll-free complaints", cTwLbl: "Complaints on X (Twitter)", cAppLbl: "Complaints in the app", langLabel: "Language:",
         brand: "South Bihar Power Distribution Company Ltd", brandSub: "A Government of Bihar undertaking",
         nav1: "Consumer Services", nav2: "Notices", nav3: "Tenders", nav4: "About Us", nav5: "Contact",
         heroTitle: "Every electricity service, in one place", heroSub: "Pay bills, register complaints and apply for a new connection — from home, without visiting an office.",
@@ -337,11 +391,24 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
       }
     }[L];
     const li = L === "hi" ? 0 : 1;
+    const MENU = [["हमारे बारे में", "About Us", [["संगठन", "Organisation", "https://www.sbpdcl.co.in/frmAbtOrganization.aspx"]]], ["वाणिज्यिक जानकारी", "Commercial Information", [["लागू नीतियाँ", "Applicable Policies", "https://www.sbpdcl.co.in/frmCIApplicablePolicies.aspx"], ["टैरिफ विनियम", "Tariff Regulations", "https://www.sbpdcl.co.in/frmDisTariffRegulation.aspx"]]], ["तत्काल भुगतान", "Instant Payment", [["बिल देखें व भरें", "View & Pay Bill", "https://www.sbpdcl.co.in/frmQuickBillPaymentAll.aspx"], ["पुराना प्रीपेड ऑनलाइन रिचार्ज", "Old Prepaid Online Recharge", "http://hplprepayvs.com/bpdcl/"]]], ["भुगतान केंद्र", "Locate Payment Outlets", [["नज़दीकी भुगतान केंद्र", "Nearest Payment Location", "https://www.sbpdcl.co.in/frmDisNearestPaymentLocationO.aspx"]]], ["ऑनलाइन शिकायत", "Online Complaint", [["शिकायत दर्ज करें (CCRS)", "Complaint Registration", "https://ccrs.bsphcl.co.in/"], ["शिकायत फ़ॉर्म", "Complaint Form", "https://www.sbpdcl.co.in/ComplaintFormLatest.aspx"]]], ["नया कनेक्शन", "New Connection", [["दिशानिर्देश", "New Connection Guidelines", "https://www.sbpdcl.co.in/frmNewConnectionInst.aspx"], ["नया कनेक्शन आवेदन", "New Service Connection", "https://www.sbpdcl.co.in/frmLTHTNewConnection.aspx"]]], ["निर्धारित बिजली कटौती", "Schedule Power Outage", [["बिजली कटौती", "Power Outage", "https://www.sbpdcl.co.in/frmDisplayPowerOutageO.aspx"], ["कटौती (ऊर्जा मित्र)", "Power Outages (Urja Mitra)", "https://www.sbpdcl.co.in/frmPowerOutage_Urja.html"]]], ["लोड व खपत कैलकुलेटर", "Load & Consumption Calculator", [["लोड कैलकुलेटर", "Load Calculator", "https://www.sbpdcl.co.in/frmLoadCalculatorO.aspx"], ["खपत कैलकुलेटर", "Consumption Calculator", "https://www.sbpdcl.co.in/frmConsumptionCalculatorO.aspx"]]], ["टेंडर", "Tenders", [["सक्रिय टेंडर", "Active Tenders", "https://www.sbpdcl.co.in/frmTenderList.aspx?Flag=1"], ["पुराने टेंडर", "Archive Tenders", "https://www.sbpdcl.co.in/frmTenderList.aspx?Flag=2"], ["रद्द टेंडर", "Cancelled Tenders", "https://www.sbpdcl.co.in/frmCancelTenderList.aspx"]]], ["सूचनाएँ व प्रकाशन", "Notices & Publications", [["सूचना पट्ट", "Notice Board", "https://www.sbpdcl.co.in/frmDisNoticeBoard.aspx"], ["ई-प्रकाशन", "e-Publication", "https://www.sbpdcl.co.in/frmE_publication.aspx"]]], ["अधिसूचना", "Notification", [["परिपत्र", "Circulars", "https://www.sbpdcl.co.in/frmDisCirculars.aspx"], ["स्थानांतरण व पदस्थापन", "Transfer and Postings", "https://www.sbpdcl.co.in/frmDisTransferPostings.aspx"], ["अधिसूचनाएँ", "Notifications", "https://www.sbpdcl.co.in/frmDisNotifications.aspx"]]], ["वित्त", "Finance", [["वित्त व लेखा", "Finance & Accounts", "https://www.sbpdcl.co.in/frmAccts.aspx"], ["ऊर्जा लेखा / ऑडिट", "Energy Accounting / Audit", "https://www.sbpdcl.co.in/frmEnergyAccounting.aspx"]]], ["परियोजनाएँ", "Projects", [["BRGF परियोजना", "BRGF Project", "https://www.sbpdcl.co.in/frmBRGFProject.aspx"], ["रीकंडक्टरिंग परियोजना", "Reconductoring Project", "https://www.sbpdcl.co.in/frmRCDProject.aspx"], ["IPDS परियोजना", "IPDS Project", "https://www.sbpdcl.co.in/frmIPDSProject.aspx"], ["हर घर बिजली", "HarGharBijli Project", "https://www.sbpdcl.co.in/frmhgb.aspx"], ["DDUGJY परियोजना", "DDUGJY Project", "https://www.sbpdcl.co.in/frmDDGJY.aspx"], ["पीएम सूर्य घर: मुफ्त बिजली योजना", "PM Surya Ghar: Muft Bijli Yojana", "https://pmsuryaghar.gov.in"]]], ["मीडिया", "Media Room", [["मीडिया सूची", "Media List", "https://www.sbpdcl.co.in/frmMediaListO.aspx"]]], ["संबद्ध साइटें", "Associated Sites", "https://www.sbpdcl.co.in/frmAssociatedSites.aspx"], ["ऊर्जा संरक्षण", "Energy Conservation", "https://www.sbpdcl.co.in/frmEnergyConservation.aspx"], ["फ़ॉर्म डाउनलोड", "Download Forms", "https://www.sbpdcl.co.in/frmDownloadFormsO.aspx"], ["फ़ोन निर्देशिका", "Phone Directory", "https://www.sbpdcl.co.in/frmHelplineNumbers.aspx"], ["1912 शिकायत रिपोर्ट", "1912 Complaint Report Download", "https://script.google.com/macros/s/AKfycbyRFXpIG2w0pEFyvhadZkAeaER9rWhZF2Gs_QRBzAlaymHW4dMpKGl0eOIdzycHViEOTw/exec"], ["कर्मचारी व विक्रेता", "Staff & Vendors", [["कर्मचारी लॉग-इन", "Employee Login", "https://www.sbpdcl.co.in/frmEmployeeLogin.aspx"], ["स्वीकृत विक्रेता सूची", "Approved Vendor List", "https://www.sbpdcl.co.in/frmVendorsList.aspx"], ["HT बिल लॉग-इन", "HT Bill View Login", "https://www.sbpdcl.co.in/HTLogin.aspx"], ["विभाग से जुड़े उपभोक्ता", "View Tagged Consumers", "https://www.sbpdcl.co.in/frmDeptWithMappedConIDs.aspx"]]], ["ऑनलाइन फ़ीडबैक", "Online Feedback", "https://www.sbpdcl.co.in/frmFeedbackFormO.aspx"], ["संपर्क करें", "Contact Us", "https://www.sbpdcl.co.in/frmContactUs.aspx"], ["गोपनीयता नीति", "Privacy Policy", "https://www.sbpdcl.co.in/frmPrivacyPolicy.aspx"]];
     const PAL = [["#e3f3ee", "#0b6b5c"], ["#fff1cc", "#8a5a00"], ["#ffecd9", "#b45309"], ["#e7effd", "#1d4ed8"], ["#eee9fc", "#5b3fc4"], ["#fde9e7", "#b42318"], ["#e6f6fb", "#0e6f8f"]];
     const COLS = [["उपभोक्ताओं के लिए", "For consumers", [["Give It Up for Bihar — सब्सिडी छोड़ें", "Give It Up for Bihar — surrender subsidy", "https://wss.sbpdcl.co.in/surrender/"], ["बिल देखें व भरें", "View & pay bill", "https://www.sbpdcl.co.in/frmQuickBillPaymentAll.aspx"], ["शिकायत दर्ज करें (CCRS)", "Register complaint (CCRS)", "https://ccrs.bsphcl.co.in/"], ["शिकायत फ़ॉर्म", "Complaint form", "https://www.sbpdcl.co.in/ComplaintFormLatest.aspx"], ["बिजली कटौती — कॉल", "Power cut — call", "https://www.sbpdcl.co.in/frmCallPowerCut.aspx"], ["नियोजित कटौती", "Scheduled power outage", "https://www.sbpdcl.co.in/frmDisplayPowerOutageO.aspx"], ["कटौती (ऊर्जा मित्र)", "Power outages (Urja Mitra)", "https://www.sbpdcl.co.in/frmPowerOutage_Urja.html"], ["नया कनेक्शन — दिशानिर्देश", "New connection guidelines", "https://www.sbpdcl.co.in/frmNewConnectionInst.aspx"], ["नया कनेक्शन — आवेदन (LT/HT)", "Apply for new connection (LT/HT)", "https://www.sbpdcl.co.in/frmLTHTNewConnection.aspx"], ["नज़दीकी भुगतान केंद्र", "Nearest payment location", "https://www.sbpdcl.co.in/frmDisNearestPaymentLocationO.aspx"], ["मोबाइल नंबर जोड़ें", "Link mobile number", "https://www.sbpdcl.co.in/Images/Mobile_Number_Addition_2.jpg"], ["नामांतरण शुल्क", "Fees for mutation", "https://www.sbpdcl.co.in/Images/Fees%20for%20Mutation-converted.pdf"], ["ऑनलाइन फ़ीडबैक", "Online feedback", "https://www.sbpdcl.co.in/frmFeedbackFormO.aspx"]]], ["ऐप व पोर्टल", "Apps & portals", [["सुविधा बिहार ऐप (Android)", "Suvidha Bihar app (Android)", "https://play.google.com/store/apps/details?id=com.Suvidha_Bihar"], ["WSS उपभोक्ता पोर्टल", "WSS consumer portal", "https://wss.sbpdcl.co.in/cportal"], ["स्मार्ट मीटर ऐप (Android)", "Bihar Bijli Smart Meter (Android)", "https://play.google.com/store/apps/details?id=com.sew.scm.eesl&hl=en"], ["स्मार्ट मीटर ऐप (iOS)", "Bihar Bijli Smart Meter (iOS)", "https://apps.apple.com/in/app/bihar-bijli-smart-meter/id1475346553"], ["स्मार्ट मीटर पोर्टल", "Smart meter portal", "https://biharbijlismartmeter.edfeesl.com/portal/"], ["पीएम सूर्य घर — उपभोक्ता लॉग-इन", "PM Surya Ghar consumer login", "https://pmsuryaghar.gov.in/consumerLogin"], ["सोलर लॉग-इन", "Solar login", "http://hargharbijli.bsphcl.co.in/Loginsolar.aspx"], ["हर घर बिजली — उपभोक्ता गतिविधियाँ", "HarGharBijli consumer activities", "http://hargharbijli.bsphcl.co.in/SuvidhaConsumerActivities.aspx"], ["mGov ऐप", "mGov app", "https://apps.mgov.gov.in/details?appid=1545"], ["पुराना प्रीपेड ऑनलाइन रिचार्ज", "Old prepaid online recharge", "http://hplprepayvs.com/bpdcl/"]]], ["जानकारी", "Information", [["संगठन", "Organisation", "https://www.sbpdcl.co.in/frmAbtOrganization.aspx"], ["लागू नीतियाँ", "Applicable policies", "https://www.sbpdcl.co.in/frmCIApplicablePolicies.aspx"], ["टैरिफ विनियम", "Tariff regulations", "https://www.sbpdcl.co.in/frmDisTariffRegulation.aspx"], ["नागरिक अधिकार पत्र", "Service charter", "https://www.sbpdcl.co.in/Images/ServiceCharter.pdf"], ["CGRF", "CGRF", "http://cgrf.bsphcl.co.in"], ["लोड कैलकुलेटर", "Load calculator", "https://www.sbpdcl.co.in/frmLoadCalculatorO.aspx"], ["खपत कैलकुलेटर", "Consumption calculator", "https://www.sbpdcl.co.in/frmConsumptionCalculatorO.aspx"], ["125 यूनिट — प्रश्नोत्तर", "125 units — FAQs", "https://www.sbpdcl.co.in/Images/125UnitSolarFAQRevised_0001.pdf"], ["ऊर्जा संरक्षण", "Energy conservation", "https://www.sbpdcl.co.in/frmEnergyConservation.aspx"], ["फ़ॉर्म डाउनलोड", "Download forms", "https://www.sbpdcl.co.in/frmDownloadFormsO.aspx"], ["संबद्ध साइटें", "Associated sites", "https://www.sbpdcl.co.in/frmAssociatedSites.aspx"], ["फ़ोन निर्देशिका", "Phone directory", "https://www.sbpdcl.co.in/frmHelplineNumbers.aspx"], ["संपर्क करें", "Contact us", "https://www.sbpdcl.co.in/frmContactUs.aspx"], ["गोपनीयता नीति", "Privacy policy", "https://www.sbpdcl.co.in/frmPrivacyPolicy.aspx"]]], ["सूचनाएँ व टेंडर", "Notices & tenders", [["सूचना पट्ट", "Notice board", "https://www.sbpdcl.co.in/frmDisNoticeBoard.aspx"], ["ई-प्रकाशन", "e-Publication", "https://www.sbpdcl.co.in/frmE_publication.aspx"], ["अधिसूचनाएँ", "Notifications", "https://www.sbpdcl.co.in/frmDisNotifications.aspx"], ["परिपत्र", "Circulars", "https://www.sbpdcl.co.in/frmDisCirculars.aspx"], ["सक्रिय टेंडर", "Active tenders", "https://www.sbpdcl.co.in/frmTenderList.aspx?Flag=1"], ["पुराने टेंडर", "Archive tenders", "https://www.sbpdcl.co.in/frmTenderList.aspx?Flag=2"], ["रद्द टेंडर", "Cancelled tenders", "https://www.sbpdcl.co.in/frmCancelTenderList.aspx"], ["वित्त व लेखा", "Finance & accounts", "https://www.sbpdcl.co.in/frmAccts.aspx"], ["ऊर्जा लेखा / ऑडिट", "Energy accounting / audit", "https://www.sbpdcl.co.in/frmEnergyAccounting.aspx"], ["मीडिया", "Media room", "https://www.sbpdcl.co.in/frmMediaListO.aspx"], ["REC — मुफ्त बिजली योजना EOI", "REC — Muft Bijli Yojana EOI", "https://recindia.nic.in/eoi-muft-bijli-yojana"]]], ["परियोजनाएँ", "Projects", [["पीएम सूर्य घर: मुफ्त बिजली योजना", "PM Surya Ghar: Muft Bijli Yojana", "https://pmsuryaghar.gov.in"], ["हर घर बिजली", "HarGharBijli project", "https://www.sbpdcl.co.in/frmhgb.aspx"], ["रीकंडक्टरिंग परियोजना", "Reconductoring project", "https://www.sbpdcl.co.in/frmRCDProject.aspx"], ["ऊर्जा गीत (PDF)", "Urja Geet (PDF)", "https://www.sbpdcl.co.in/DocumentFile/Urja%20Geet.pdf"], ["ऊर्जा गीत (ऑडियो)", "Urja Geet (audio)", "https://www.sbpdcl.co.in/AudioFiles/Urja%20Mix%20Master-192.mp3"]]], ["कर्मचारी व विक्रेता", "Staff & vendors", [["कर्मचारी लॉग-इन", "Employee login", "https://www.sbpdcl.co.in/frmEmployeeLogin.aspx"], ["HT बिल लॉग-इन", "HT bill view login", "https://www.sbpdcl.co.in/HTLogin.aspx"], ["स्वीकृत विक्रेता सूची", "Approved vendor list", "https://www.sbpdcl.co.in/frmVendorsList.aspx"], ["स्थानांतरण व पदस्थापन", "Transfers & postings", "https://www.sbpdcl.co.in/frmDisTransferPostings.aspx"], ["विभाग से जुड़े उपभोक्ता", "Consumers tagged with department", "https://www.sbpdcl.co.in/frmDeptWithMappedConIDs.aspx"], ["1912 शिकायत रिपोर्ट डाउनलोड", "1912 complaint report download", "https://script.google.com/macros/s/AKfycbyRFXpIG2w0pEFyvhadZkAeaER9rWhZF2Gs_QRBzAlaymHW4dMpKGl0eOIdzycHViEOTw/exec"], ["APAR पोर्टल", "APAR portal", "http://apar.bsphcl.co.in"], ["APAR सूचना", "APAR notice", "https://www.sbpdcl.co.in/APAR_doc/NoticeAPAR.pdf"], ["मेडिकल पोर्टल", "Medical portal", "https://medical.bsphcl.co.in"], ["BG लॉग-इन", "BG login", "https://www.sbpdcl.co.in/frmLoginBG.aspx"]]], ["पुराना / संग्रह", "Archive", [["BRGF परियोजना", "BRGF project", "https://www.sbpdcl.co.in/frmBRGFProject.aspx"], ["IPDS परियोजना", "IPDS project", "https://www.sbpdcl.co.in/frmIPDSProject.aspx"], ["DDUGJY परियोजना", "DDUGJY project", "https://www.sbpdcl.co.in/frmDDGJY.aspx"], ["साझा गूगल शीट", "Shared Google Sheet", "https://docs.google.com/spreadsheets/d/1awFYSi2f98buF94zZYi9iSrPExGLMzD-OLVlK1f8M_4/edit?usp=sharing"], ["लघु लिंक (bit.ly)", "Short link (bit.ly)", "https://bit.ly/2mQVHJ9"], ["दस्तावेज़ (a.pdf)", "Document (a.pdf)", "https://www.sbpdcl.co.in/Images/a.pdf"]]]];
     const cols = COLS.map((c, ci) => ({ hStyle: "margin: 0 0 12px; font-size: 17px; color: " + PAL[ci % 7][1] + "; display: inline-block; background: " + PAL[ci % 7][0] + "; border-radius: 999px; padding: 4px 14px", head: c[li], links: c[2].map((x) => ({ label: x[li], href: x[2] })) }));
     const NH = ["https://www.sbpdcl.co.in/frmDisNoticeBoard.aspx", "https://www.sbpdcl.co.in/Images/125UnitSolarFAQRevised_0001.pdf", "https://pmsuryaghar.gov.in", "https://www.sbpdcl.co.in/Images/Mobile_Number_Addition_2.jpg", "https://www.sbpdcl.co.in/frmTenderList.aspx?Flag=1"];
     T.notices.forEach((n, i) => { n.href = NH[i]; n.tagStyle = "flex: none; min-width: 56px; text-align: center; font-size: 12px; font-weight: 700; color: " + PAL[i % 5][1] + "; background: " + PAL[i % 5][0] + "; border-radius: 999px; padding: 3px 10px; margin-top: 2px"; });
+    const og = this.state.openG || {};
+    const menu = MENU.map((g, gi) => {
+      const kids = Array.isArray(g[2]); const open = !!og[gi]; const c = PAL[gi % 7];
+      return {
+        label: g[li], hasKids: kids, noKids: !kids, open: open, exp: open ? "true" : "false", href: kids ? "" : g[2],
+        kids: kids ? g[2].map((x) => ({ label: x[li], href: x[2] })) : [],
+        toggle: () => { const n = Object.assign({}, this.state.openG || {}); n[gi] = !n[gi]; this.setState({ openG: n }); },
+        rowStyle: "width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 12px; background: " + (open ? c[0] : "transparent") + "; font-family: inherit; font-size: 15px; font-weight: 600; color: " + (open ? c[1] : "#14232b") + "; text-align: left; cursor: pointer; text-decoration: none; line-height: 1.3",
+        dotStyle: "flex: none; width: 10px; height: 10px; border-radius: 3px; background: " + c[1],
+        chev: "flex: none; transition: transform .2s; transform: rotate(" + (open ? 90 : 0) + "deg)"
+      };
+    });
     const sel = this.state.panel;
     const order = ["pay", "out", "neu", "sub", "tar", "sol"];
     const C = { pay: ["#e3f3ee", "#0b6b5c"], out: ["#fde9e7", "#b42318"], neu: ["#e7effd", "#1d4ed8"], sub: ["#fff1cc", "#8a5a00"], tar: ["#eee9fc", "#5b3fc4"], sol: ["#ffecd9", "#b45309"] };
@@ -360,7 +427,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
     const on = "background: #0b6b5c; color: #ffffff; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-family: inherit; font-size: 14px; cursor: pointer; min-height: 34px";
     const off = "background: transparent; color: #14232b; border: 0; border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 14px; cursor: pointer; min-height: 34px";
     return {
-      t: T, cols, tiles, p, hasSteps: p.steps.length > 0, ca: this.state.ca,
+      t: T, cols, menu, tiles, p, menuCls: this.state.menuOpen ? "open" : "closed", menuExp: this.state.menuOpen ? "true" : "false", menuHint: this.state.menuOpen ? T.mClose : T.mOpen, toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }), hasSteps: p.steps.length > 0, ca: this.state.ca,
       payMsg: this.state.payMsg ? T[this.state.payMsg] : "",
       hiBtn: L === "hi" ? on : off, enBtn: L === "en" ? on : off,
       setHi: () => this.setState({ lang: "hi" }), setEn: () => this.setState({ lang: "en" }),
@@ -373,6 +440,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
   var comp = new Component({});
   var tpl = document.getElementById("page-template");
   var root = document.getElementById("app");
+  var whole = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   function resolve(path, scope) {
     path = path.trim();
     if (path === "true") return true;
@@ -381,7 +449,6 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
     for (var i = 0; i < parts.length; i++) { if (v == null) return ""; v = v[parts[i]]; }
     return v;
   }
-  var whole = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   function interp(str, scope) {
     return str.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { var v = resolve(p, scope); return v == null ? "" : String(v); });
   }
@@ -419,11 +486,13 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
     node.childNodes.forEach(function (c) { proc(c, scope, el); });
   }
   function render() {
-    var y = window.scrollY, frag = document.createDocumentFragment();
-    var vals = comp.renderVals(); tpl.content.childNodes.forEach(function (c) { proc(c, vals, frag); });
+    var y = window.scrollY, side = document.querySelector(".side-body"), sy = side ? side.parentNode.scrollTop : 0;
+    var frag = document.createDocumentFragment(), vals = comp.renderVals();
+    tpl.content.childNodes.forEach(function (c) { proc(c, vals, frag); });
     root.replaceChildren(frag);
     document.documentElement.lang = comp.state.lang === "hi" ? "hi" : "en";
     window.scrollTo(0, y);
+    side = document.querySelector(".side-body"); if (side) side.parentNode.scrollTop = sy;
   }
   render();
 })();

@@ -9,6 +9,7 @@ Draft redesign of the homepage of South Bihar Power Distribution Company Ltd (ht
 ## Features
 
 - Light, colourful theme; IBM Plex Sans (English and Hindi)
+- Left menu with every section of the original site menu (expandable groups, stays in view on desktop, folds into a Menu button on phones)
 - English by default, with a हिंदी / English switch
 - Quick bill box, six service tiles with detail panels
 - "Give It Up for Bihar" campaign banner and header button (https://wss.sbpdcl.co.in/surrender/)
