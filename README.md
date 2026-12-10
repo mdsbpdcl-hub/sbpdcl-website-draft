@@ -24,3 +24,7 @@ Draft redesign of the homepage of South Bihar Power Distribution Company Ltd (ht
 3. If hosted on sbpdcl.co.in, the logo can point to `Images/SBLogo.jpg` instead of the full address.
 4. Check the three unlabelled Archive links (Google Sheet, bit.ly link, a.pdf).
 5. Set the server to open `index.html` as the home page.
+
+## North Bihar (NBPDCL)
+
+- `nbpdcl/index.html` – the same design for North Bihar Power Distribution Company Ltd (https://nbpdcl.co.in), with NBPDCL's own menu, links, notices, logo, @SEVA_NBPDCL and the NBPDCL surrender page (https://wss.nbpdcl.co.in/surrender/).
