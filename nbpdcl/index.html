@@ -12,15 +12,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#f6f8f7}
-a{color:#0b6b5c}a:hover{color:#08473d}
-.nv{color:#14232b !important;border-bottom:2px solid transparent}.nv:hover{border-bottom-color:#f4b000;color:#0b6b5c !important}
+body{margin:0;background:#f6f8fb}
+a{color:#1d5fa8}a:hover{color:#123a68}
+.nv{color:#14232b !important;border-bottom:2px solid transparent}.nv:hover{border-bottom-color:#f4b000;color:#1d5fa8 !important}
 .tile{transition:transform .18s ease,box-shadow .18s ease}.tile:hover{transform:translateY(-3px)}
-.lnk:hover{color:#0b6b5c !important;text-decoration:underline !important}
-input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !important}
-.sm:hover{background:#f2f7f5 !important}.smk:hover{background:#f2f7f5;color:#0b6b5c !important}
+.lnk:hover{color:#1d5fa8 !important;text-decoration:underline !important}
+input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#1d5fa8 !important}
+.sm:hover{background:#f1f5fb !important}.smk:hover{background:#f1f5fb;color:#1d5fa8 !important}
 .side-toggle{display:none}
 @media (max-width:899px){.side{flex:1 1 100% !important;padding:16px 16px 0 !important}.side-toggle{display:flex}.side-body.closed{display:none}}
+.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1180px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hd{font-family:'IBM Plex Sans','IBM Plex Sans Devanagari',sans-serif;font-weight:600 !important;letter-spacing:-0.3px}
 </style>
 <style>
@@ -28,7 +29,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </style>
 </head>
 <body>
-<template id="page-template"><div style="font-family: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, sans-serif; color: #14232b; background: #f6f8f7; min-height: 100vh">
+<template id="page-template"><div style="font-family: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, sans-serif; color: #14232b; background: #f6f8fb; min-height: 100vh">
 
 <!-- Helpline band -->
 <div style="background: #fff6d9; border-bottom: 1px solid #f4dd8f; font-size: 15px">
@@ -45,19 +46,19 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 
 <!-- Header -->
-<header style="background: #ffffff; border-bottom: 1px solid #e3e9e7">
+<header style="background: #ffffff; border-bottom: 1px solid #e3e8ef">
 <div style="max-width: 1360px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center">
 <a href="#top" style="display: flex; gap: 14px; align-items: center; text-decoration: none">
 <img src="https://nbpdcl.co.in/Images/Logo.jpg" alt="NBPDCL logo" width="64" height="64" style="width: 64px; height: 64px; object-fit: contain; border-radius: 12px; background: #ffffff; border: 1px solid #e3e9e7; padding: 4px; box-sizing: border-box">
 <div>
-<div class="hd" style="font-size: 22px; font-weight: 700; color: #0b4d43; line-height: 1.15">{{t.brand}}</div>
+<div class="hd" style="font-size: 22px; font-weight: 700; color: #163f73; line-height: 1.15">{{t.brand}}</div>
 <div style="font-size: 14px; color: #50606b">{{t.brandSub}}</div>
 </div>
 </a>
 <a href="https://wss.nbpdcl.co.in/surrender/" style="display: inline-flex; align-items: center; gap: 6px; background: #ffc531; color: #14232b; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; box-shadow: inset 0 -3px 0 #f2a50f">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14232b" stroke-width="2.2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>Give It Up for Bihar</a>
 </div>
-<div style="border-top: 1px solid #edf1f0; background: #fbfdfc">
+<div style="border-top: 1px solid #edf1f6; background: #fbfcfe">
 <nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 0 28px">
 <a class="nv" href="#services" style="padding: 13px 2px 11px; text-decoration: none; font-weight: 600; font-size: 16px">{{t.nav1}}</a>
 <a class="nv" href="#notices" style="padding: 13px 2px 11px; text-decoration: none; font-weight: 600; font-size: 16px">{{t.nav2}}</a>
@@ -73,10 +74,10 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 
 <!-- Left menu -->
 <aside class="side" aria-label="Site menu" style="flex: 0 0 280px; box-sizing: border-box; padding: 20px 0 0 20px">
-<div style="background: #ffffff; border: 1px solid #e3e9e7; border-radius: 22px; padding: 10px; box-shadow: 0 16px 36px -28px rgba(11, 77, 67, 0.35)">
-<button type="button" class="side-toggle" onClick="{{toggleMenu}}" aria-expanded="{{menuExp}}" style="width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; border-radius: 14px; background: #e3f3ee; color: #0b4d43; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
-<span style="display: inline-flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b6b5c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>{{t.menuBtn}}</span>
-<span style="font-size: 13px; font-weight: 600; color: #0b6b5c">{{menuHint}}</span>
+<div style="background: #ffffff; border: 1px solid #e3e8ef; border-radius: 22px; padding: 10px; box-shadow: 0 16px 36px -28px rgba(22, 63, 115, 0.35)">
+<button type="button" class="side-toggle" onClick="{{toggleMenu}}" aria-expanded="{{menuExp}}" style="width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; border-radius: 14px; background: #e5effb; color: #163f73; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+<span style="display: inline-flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d5fa8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>{{t.menuBtn}}</span>
+<span style="font-size: 13px; font-weight: 600; color: #1d5fa8">{{menuHint}}</span>
 </button>
 <div class="side-body {{menuCls}}">
 <div style="padding: 8px 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #5b6a73">{{t.menuTitle}}</div>
@@ -113,14 +114,14 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <main style="flex: 999 1 560px; min-width: 0">
 
 <!-- Hero -->
-<section id="top" style="position: relative; overflow: hidden; background: #eaf5f1; margin: 20px 20px 0; border-radius: 24px; border: 1px solid #d6e6e0">
+<section id="top" style="position: relative; overflow: hidden; background: #eaf2fb; margin: 20px 20px 0; border-radius: 24px; border: 1px solid #d6e2f0">
 <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 160px">
-<g fill="none" stroke="#9cc9bc" stroke-width="2" stroke-linejoin="round">
+<g fill="none" stroke="#a9c3e3" stroke-width="2" stroke-linejoin="round">
 <path d="M90 160 L120 40 L150 160 M100 120 L140 120 M108 88 L132 88 M95 52 L145 52 M120 40 L120 30"/>
 <path d="M520 160 L550 40 L580 160 M530 120 L570 120 M538 88 L562 88 M525 52 L575 52 M550 40 L550 30"/>
 <path d="M950 160 L980 40 L1010 160 M960 120 L1000 120 M968 88 L992 88 M955 52 L1005 52 M980 40 L980 30"/>
 </g>
-<g fill="none" stroke="#b7d9cf" stroke-width="1.5">
+<g fill="none" stroke="#c3d6ee" stroke-width="1.5">
 <path d="M-20 60 Q 107 95 95 52 Q 320 100 525 52 Q 740 100 955 52 Q 1100 95 1230 60"/>
 <path d="M-20 64 Q 107 99 145 52 Q 335 104 575 52 Q 790 104 1005 52 Q 1130 96 1230 66"/>
 </g>
@@ -128,33 +129,33 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </svg>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 32px 120px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
 <div style="flex: 1 1 400px; min-width: 0">
-<div style="display: inline-flex; gap: 6px; align-items: center; background: #ffffff; border: 1px solid #cfe4dd; border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 14px; font-weight: 600; color: #0b6b5c; margin-bottom: 16px">
+<div style="display: inline-flex; gap: 6px; align-items: center; background: #ffffff; border: 1px solid #cfdcf0; border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 14px; font-weight: 600; color: #1d5fa8; margin-bottom: 16px">
 <span style="width: 8px; height: 8px; border-radius: 50%; background: #16a34a"></span>{{t.kicker}}
 </div>
-<h1 class="hd" style="margin: 0 0 14px; font-size: 44px; line-height: 1.15; font-weight: 700; color: #0b4d43">{{t.heroTitle}}</h1>
+<h1 class="hd" style="margin: 0 0 14px; font-size: 44px; line-height: 1.15; font-weight: 700; color: #163f73">{{t.heroTitle}}</h1>
 <p style="margin: 0 0 24px; font-size: 19px; color: #3d4d57; line-height: 1.55; max-width: 520px">{{t.heroSub}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="tel:1912" style="display: inline-flex; gap: 8px; align-items: center; background: #f4b000; color: #14232b; padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14232b" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>{{t.callOutage}}</a>
-<a href="#app" style="background: #ffffff; border: 1.5px solid #0b6b5c; color: #0b6b5c; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">{{t.getApp}}</a>
+<a href="#app" style="background: #ffffff; border: 1.5px solid #1d5fa8; color: #1d5fa8; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">{{t.getApp}}</a>
 </div>
 </div>
-<div style="flex: 1 1 340px; min-width: 0; background: #ffffff; border: 1px solid #d6e6e0; border-radius: 22px; padding: 26px; box-sizing: border-box; box-shadow: 0 18px 40px -24px rgba(11, 77, 67, 0.35)">
+<div style="flex: 1 1 340px; min-width: 0; background: #ffffff; border: 1px solid #d6e2f0; border-radius: 22px; padding: 26px; box-sizing: border-box; box-shadow: 0 18px 40px -24px rgba(22, 63, 115, 0.35)">
 <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px">
-<div style="width: 44px; height: 44px; border-radius: 12px; background: #e3f3ee; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b6b5c" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #e5effb; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d5fa8" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
 <div>
-<h2 class="hd" style="margin: 0; font-size: 24px; color: #0b4d43; line-height: 1.1">{{t.qpTitle}}</h2>
+<h2 class="hd" style="margin: 0; font-size: 24px; color: #163f73; line-height: 1.1">{{t.qpTitle}}</h2>
 <p style="margin: 2px 0 0; font-size: 14px; color: #50606b">{{t.qpSub}}</p>
 </div>
 </div>
 <label for="ca" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">{{t.caLabel}}</label>
-<input id="ca" type="text" inputmode="numeric" placeholder="{{t.caPh}}" value="{{ca}}" onChange="{{onCa}}" style="width: 100%; box-sizing: border-box; font-size: 17px; padding: 13px 16px; border: 1.5px solid #c9d6d2; border-radius: 12px; font-family: inherit; background: #fbfdfc">
-<button type="button" onClick="{{doPay}}" style="margin-top: 12px; width: 100%; background: #0b6b5c; color: #ffffff; border: 0; border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer">{{t.qpBtn}} →</button>
+<input id="ca" type="text" inputmode="numeric" placeholder="{{t.caPh}}" value="{{ca}}" onChange="{{onCa}}" style="width: 100%; box-sizing: border-box; font-size: 17px; padding: 13px 16px; border: 1.5px solid #c9d4e2; border-radius: 12px; font-family: inherit; background: #fbfcfe">
+<button type="button" onClick="{{doPay}}" style="margin-top: 12px; width: 100%; background: #1d5fa8; color: #ffffff; border: 0; border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer">{{t.qpBtn}} →</button>
 <sc-if value="{{payMsg}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="margin-top: 12px; background: #fff6d9; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: #4a3b10">{{payMsg}}</div>
 </sc-if>
 <div style="margin-top: 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: #50606b">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b6b5c" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{{t.qpNote}}
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d5fa8" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{{t.qpNote}}
 </div>
 </div>
 </div>
@@ -214,11 +215,11 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <section id="services" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; margin-bottom: 20px">
 <div>
-<h2 class="hd" style="margin: 0; font-size: 30px; color: #0b4d43; line-height: 1.1">{{t.svcTitle}}</h2>
+<h2 class="hd" style="margin: 0; font-size: 30px; color: #163f73; line-height: 1.1">{{t.svcTitle}}</h2>
 <p style="margin: 4px 0 0; font-size: 16px; color: #50606b">{{t.svcSub}}</p>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<div class="tiles" style="display: grid; gap: 12px">
 <sc-for list="{{tiles}}" as="tile" hint-placeholder-count="6">
 <button type="button" class="tile" onClick="{{tile.pick}}" style="{{tile.style}}">
 <div style="width: 52px; height: 52px; border-radius: 16px; background: {{tile.tint}}; display: flex; align-items: center; justify-content: center">
@@ -239,9 +240,9 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 
 <!-- Detail panel -->
-<div id="panel" style="margin-top: 18px; background: #ffffff; border: 1px solid #e3e9e7; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
+<div id="panel" style="margin-top: 18px; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 360px; min-width: 0">
-<h3 class="hd" style="margin: 0 0 8px; font-size: 28px; color: #0b4d43; line-height: 1.15">{{p.title}}</h3>
+<h3 class="hd" style="margin: 0 0 8px; font-size: 28px; color: #163f73; line-height: 1.15">{{p.title}}</h3>
 <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.65; color: #3d4d57">{{p.body}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{p.actions}}" as="a" hint-placeholder-count="2">
@@ -253,7 +254,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <ol style="flex: 1 1 320px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0">
 <sc-for list="{{p.steps}}" as="s" hint-placeholder-count="3">
 <li style="display: flex; gap: 14px; align-items: flex-start; padding: 10px 0">
-<span class="hd" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e3f3ee; color: #0b6b5c; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 18px">{{s.n}}</span>
+<span class="hd" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e5effb; color: #1d5fa8; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 18px">{{s.n}}</span>
 <span style="font-size: 16px; line-height: 1.5; padding-top: 5px">{{s.text}}</span>
 </li>
 </sc-for>
@@ -264,14 +265,14 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 
 <!-- Notices + app -->
 <section id="notices" style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 20px; display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 999 1 520px; min-width: 0; background: #ffffff; border: 1px solid #e3e9e7; border-radius: 22px; padding: 26px">
+<div style="flex: 999 1 520px; min-width: 0; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 22px; padding: 26px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px">
-<h2 class="hd" style="margin: 0; font-size: 28px; color: #0b4d43">{{t.noticeTitle}}</h2>
+<h2 class="hd" style="margin: 0; font-size: 28px; color: #163f73">{{t.noticeTitle}}</h2>
 <a href="https://nbpdcl.co.in/frmDisNoticeBoard.aspx" style="font-size: 15px; font-weight: 600">{{t.allNotices}}</a>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0">
 <sc-for list="{{t.notices}}" as="n" hint-placeholder-count="5">
-<li style="display: flex; gap: 14px; padding: 13px 0; border-top: 1px dashed #dbe4e1; align-items: flex-start">
+<li style="display: flex; gap: 14px; padding: 13px 0; border-top: 1px dashed #dbe3ec; align-items: flex-start">
 <span style="{{n.tagStyle}}">{{n.tag}}</span>
 <a class="lnk" href="{{n.href}}" style="font-size: 16px; line-height: 1.45; text-decoration: none; color: #14232b">{{n.text}}</a>
 </li>
@@ -299,7 +300,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <div style="flex: 3 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
 <a href="tel:1912" style="background: #fde9e7; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #b42318"><div style="font-size: 13px; color: #3d4d57">{{t.cTollLbl}}</div><div class="hd" style="font-size: 24px; font-weight: 700">1912</div></a>
 <a href="https://x.com/SEVA_NBPDCL" style="background: #e7effd; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #1d4ed8"><div style="font-size: 13px; color: #3d4d57">{{t.cTwLbl}}</div><div class="hd" style="font-size: 24px; font-weight: 700">@SEVA_NBPDCL</div></a>
-<a href="https://play.google.com/store/apps/details?id=com.Suvidha_Bihar" style="background: #e3f3ee; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #0b6b5c"><div style="font-size: 13px; color: #3d4d57">{{t.cAppLbl}}</div><div class="hd" style="font-size: 24px; font-weight: 700">Suvidha Bihar</div></a>
+<a href="https://play.google.com/store/apps/details?id=com.Suvidha_Bihar" style="background: #e5effb; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #1d5fa8"><div style="font-size: 13px; color: #3d4d57">{{t.cAppLbl}}</div><div class="hd" style="font-size: 24px; font-weight: 700">Suvidha Bihar</div></a>
 </div>
 </div>
 </section>
@@ -308,7 +309,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 
 <!-- Footer -->
-<footer id="footer" style="background: #ffffff; border-top: 1px solid #e3e9e7">
+<footer id="footer" style="background: #ffffff; border-top: 1px solid #e3e8ef">
 <div style="max-width: 1360px; margin: 0 auto; padding: 36px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 24px">
 <sc-for list="{{cols}}" as="c" hint-placeholder-count="7">
 <div>
@@ -321,7 +322,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 </div>
 </sc-for>
 </div>
-<div style="max-width: 1360px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid #edf1f0; font-size: 13px; color: #5b6a73; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px 20px 28px; border-top: 1px solid #edf1f6; font-size: 13px; color: #5b6a73; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
 <span>© North Bihar Power Distribution Company Ltd · Vidyut Bhawan, Patna</span>
 <span>{{t.updated}}</span>
 </div>
@@ -391,7 +392,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
     }[L];
     const li = L === "hi" ? 0 : 1;
     const MENU = [["हमारे बारे में", "About Us", [["संगठन", "Organisation", "https://nbpdcl.co.in/frmAbtOrganization.aspx"]]], ["वाणिज्यिक जानकारी", "Commercial Information", [["लागू नीतियाँ", "Applicable Policies", "https://nbpdcl.co.in/frmCIApplicablePolicies.aspx"], ["टैरिफ विनियम", "Tariff Regulations", "https://nbpdcl.co.in/frmDisTariffRegulation.aspx"], ["FPPAS", "FPPAS", "https://nbpdcl.co.in/frmDisFPPAS.aspx"]]], ["तत्काल भुगतान", "Instant Payment", [["बिल देखें व भरें", "View & Pay Bill", "https://nbpdcl.co.in/frmQuickBillPaymentAll.aspx"], ["रसीद प्रिंट करें", "Print Receipt", "https://nbpdcl.co.in/frmPaymentReceiptO.aspx"], ["रसीद प्रिंट (PG/वेंडर)", "Print Receipt by PG/Vendor", "https://nbpdcl.co.in/frmPaymentReceiptPG.aspx"]]], ["भुगतान केंद्र", "Locate Payment Outlets", [["नज़दीकी भुगतान केंद्र", "Nearest Payment Location", "https://nbpdcl.co.in/frmDisNearestPaymentLocationO.aspx"]]], ["ऑनलाइन शिकायत", "Online Complaint", [["शिकायत दर्ज करें (CCRS)", "Complaint Registration", "https://ccrs.bsphcl.co.in/"], ["शिकायत फ़ॉर्म", "Complaint Form", "https://nbpdcl.co.in/ComplaintForm.aspx"], ["शिकायत के माध्यम", "Channel of Complaint", "https://nbpdcl.co.in/frmComplainDet.aspx"]]], ["नया कनेक्शन", "New Connection", [["दिशानिर्देश", "New Connection Guidelines", "https://nbpdcl.co.in/frmNewConnectionInst.aspx"], ["नया कनेक्शन आवेदन", "New Service Connection", "https://nbpdcl.co.in/frmLTHTNewConnection.aspx"], ["NSC शुल्क व समय-सीमा", "NSC Charges & Timeline", "https://nbpdcl.co.in/frmNscCharges.aspx"]]], ["निर्धारित बिजली कटौती", "Schedule Power Outage", [["बिजली कटौती", "Power Outage", "https://nbpdcl.co.in/frmDisplayPowerOutageO.aspx"], ["कटौती (ऊर्जा मित्र)", "Power Outages (Urja Mitra)", "https://nbpdcl.co.in/frmPowerOutage_Urja.html"]]], ["लोड व खपत कैलकुलेटर", "Load & Consumption Calculator", [["लोड कैलकुलेटर", "Load Calculator", "https://nbpdcl.co.in/frmLoadCalculatorO.aspx"], ["खपत कैलकुलेटर", "Consumption Calculator", "https://nbpdcl.co.in/frmConsumptionCalculatorO.aspx"]]], ["स्मार्ट मीटर", "Smart Meter", [["स्मार्ट मीटर जानकारी", "Smart Meter", "https://nbpdcl.co.in/frmSmartMeter.aspx"], ["स्मार्ट मीटर वेंडर", "Smart Meter Vendors", "https://nbpdcl.co.in/sm_meter_vendor.aspx"]]], ["टेंडर", "Tenders", [["सक्रिय टेंडर", "Active Tenders", "https://nbpdcl.co.in/frmTenderList.aspx?Flag=1"], ["पुराने टेंडर", "Archive Tenders", "https://nbpdcl.co.in/frmTenderList.aspx?Flag=2"], ["रद्द टेंडर", "Cancelled Tenders", "https://nbpdcl.co.in/frmCancelTenderList.aspx"], ["ई-प्रोक्योरमेंट टेंडर", "e-Procurement Tenders", "https://eproc2.bihar.gov.in/EPSV2Web/openarea/tenderListingPage.action#latestTenders"]]], ["सूचनाएँ व प्रकाशन", "Notices & Publications", [["सूचना पट्ट", "Notice Board", "https://nbpdcl.co.in/frmDisNoticeBoard.aspx"], ["ई-प्रकाशन", "e-Publication", "https://nbpdcl.co.in/frmEpublication.aspx"]]], ["अधिसूचना", "Notification", [["परिपत्र", "Circulars", "https://nbpdcl.co.in/frmDisCirculars.aspx"], ["स्थानांतरण व पदस्थापन", "Transfer and Postings", "https://nbpdcl.co.in/frmDisTransferPostings.aspx"], ["अधिसूचनाएँ", "Notifications", "https://nbpdcl.co.in/frmDisNotifications.aspx"]]], ["वित्त", "Finance", [["वित्त व लेखा", "Finance & Accounts", "https://nbpdcl.co.in/frmAccts.aspx"]]], ["परियोजनाएँ", "Projects", [["BRGF परियोजना", "BRGF Project", "https://nbpdcl.co.in/frmBRGFProject.aspx"], ["रीकंडक्टरिंग परियोजना", "Reconductoring Project", "https://nbpdcl.co.in/frmRCDProject.aspx"], ["IPDS परियोजना", "IPDS Project", "https://nbpdcl.co.in/frmIPDSProject.aspx"], ["हर घर बिजली", "HarGharBijli Project", "https://nbpdcl.co.in/frmhgb.aspx"], ["DDUGJY परियोजना", "DDUGJY Project", "https://nbpdcl.co.in/frmDDGJY.aspx"], ["पीएम सूर्य घर: मुफ्त बिजली योजना", "PM Surya Ghar: Muft Bijli Yojana", "https://pmsuryaghar.gov.in/"]]], ["मीडिया", "Media Room", [["मीडिया सूची", "Media List", "https://nbpdcl.co.in/frmMediaListO.aspx"]]], ["संबद्ध साइटें", "Associated Sites", "https://nbpdcl.co.in/frmAssociatedSites.aspx"], ["ऊर्जा संरक्षण", "Energy Conservation", "https://nbpdcl.co.in/frmEnergyConservation.aspx"], ["फ़ॉर्म डाउनलोड", "Download Forms", "https://nbpdcl.co.in/frmDownloadFormsO.aspx"], ["फ़ोन निर्देशिका", "Phone Directory", "https://nbpdcl.co.in/frmHelplineNumbers.aspx"], ["कर्मचारी व विक्रेता", "Staff & Vendors", [["कर्मचारी लॉग-इन", "Employee Login", "https://nbpdcl.co.in/frmEmployeeLogin.aspx"], ["स्वीकृत विक्रेता सूची", "Approved Vendor List", "https://nbpdcl.co.in/frmvendorList.aspx"], ["विभाग से जुड़े उपभोक्ता", "View Tagged Consumers", "https://nbpdcl.co.in/frmDeptWithMappedConIDs.aspx"]]], ["ऑनलाइन फ़ीडबैक", "Online Feedback", "https://nbpdcl.co.in/frmFeedbackFormO.aspx"], ["संपर्क करें", "Contact Us", "https://nbpdcl.co.in/frmContactUs.aspx"], ["गोपनीयता नीति", "Privacy Policy", "https://nbpdcl.co.in/frmPrivacyPolicy.aspx"]];
-    const PAL = [["#e3f3ee", "#0b6b5c"], ["#fff1cc", "#8a5a00"], ["#ffecd9", "#b45309"], ["#e7effd", "#1d4ed8"], ["#eee9fc", "#5b3fc4"], ["#fde9e7", "#b42318"], ["#e6f6fb", "#0e6f8f"]];
+    const PAL = [["#e5effb", "#1d5fa8"], ["#fff1cc", "#8a5a00"], ["#ffecd9", "#b45309"], ["#e3f3ee", "#0b6b5c"], ["#eee9fc", "#5b3fc4"], ["#fde9e7", "#b42318"], ["#e6f6fb", "#0e6f8f"]];
     const COLS = [["उपभोक्ताओं के लिए", "For consumers", [["बिल देखें व भरें", "View & pay bill", "https://nbpdcl.co.in/frmQuickBillPaymentAll.aspx"], ["रसीद प्रिंट करें", "Print receipt", "https://nbpdcl.co.in/frmPaymentReceiptO.aspx"], ["रसीद प्रिंट (PG/वेंडर)", "Print receipt by PG/vendor", "https://nbpdcl.co.in/frmPaymentReceiptPG.aspx"], ["शिकायत दर्ज करें (CCRS)", "Register complaint (CCRS)", "https://ccrs.bsphcl.co.in/"], ["शिकायत फ़ॉर्म", "Complaint form", "https://nbpdcl.co.in/ComplaintForm.aspx"], ["शिकायत के माध्यम", "Channel of complaint", "https://nbpdcl.co.in/frmComplainDet.aspx"], ["नियोजित कटौती", "Scheduled power outage", "https://nbpdcl.co.in/frmDisplayPowerOutageO.aspx"], ["कटौती (ऊर्जा मित्र)", "Power outages (Urja Mitra)", "https://nbpdcl.co.in/frmPowerOutage_Urja.html"], ["नया कनेक्शन — दिशानिर्देश", "New connection guidelines", "https://nbpdcl.co.in/frmNewConnectionInst.aspx"], ["नया कनेक्शन — आवेदन (LT/HT)", "Apply for new connection (LT/HT)", "https://nbpdcl.co.in/frmLTHTNewConnection.aspx"], ["NSC शुल्क व समय-सीमा", "NSC charges & timeline", "https://nbpdcl.co.in/frmNscCharges.aspx"], ["नज़दीकी भुगतान केंद्र", "Nearest payment location", "https://nbpdcl.co.in/frmDisNearestPaymentLocationO.aspx"], ["नामांतरण शुल्क", "Fees for mutation", "https://nbpdcl.co.in/Images/Fees%20for%20Mutation-converted.pdf"], ["ऑनलाइन फ़ीडबैक", "Online feedback", "https://nbpdcl.co.in/frmFeedbackFormO.aspx"]]], ["ऐप व पोर्टल", "Apps & portals", [["सुविधा बिहार ऐप (Android)", "Suvidha Bihar app (Android)", "https://play.google.com/store/apps/details?id=com.Suvidha_Bihar"], ["WSS उपभोक्ता पोर्टल", "WSS consumer portal", "https://wss.nbpdcl.co.in/cportal"], ["स्मार्ट मीटर", "Smart meter", "https://nbpdcl.co.in/frmSmartMeter.aspx"], ["पीएम सूर्य घर — उपभोक्ता लॉग-इन", "PM Surya Ghar consumer login", "https://www.pmsuryaghar.gov.in/consumerLogin"], ["सोलर लॉग-इन", "Solar login", "https://hargharbijli.bsphcl.co.in/Loginsolar.aspx"], ["हर घर बिजली — उपभोक्ता गतिविधियाँ", "HarGharBijli consumer activities", "http://hargharbijli.bsphcl.co.in/SuvidhaConsumerActivities.aspx"], ["mGov ऐप", "mGov app", "https://apps.mgov.gov.in/details?appid=1545"], ["टेलीग्राम बॉट", "Telegram bot", "https://t.me/bsphclbot"]]], ["जानकारी", "Information", [["संगठन", "Organisation", "https://nbpdcl.co.in/frmAbtOrganization.aspx"], ["लागू नीतियाँ", "Applicable policies", "https://nbpdcl.co.in/frmCIApplicablePolicies.aspx"], ["टैरिफ विनियम", "Tariff regulations", "https://nbpdcl.co.in/frmDisTariffRegulation.aspx"], ["टैरिफ शेड्यूल 2026-27", "Tariff schedule FY 2026-27", "https://nbpdcl.co.in/Images/TARIFF%20SCHEDULE%20FY%202026-27%2004.06.2026.pdf"], ["FPPAS", "FPPAS", "https://nbpdcl.co.in/frmDisFPPAS.aspx"], ["नागरिक अधिकार पत्र", "Service charter", "https://nbpdcl.co.in/Images/ServiceCharter.pdf"], ["CGRF", "CGRF", "http://111.235.68.78:8082/cgrf.html"], ["लोड कैलकुलेटर", "Load calculator", "https://nbpdcl.co.in/frmLoadCalculatorO.aspx"], ["खपत कैलकुलेटर", "Consumption calculator", "https://nbpdcl.co.in/frmConsumptionCalculatorO.aspx"], ["ऊर्जा संरक्षण", "Energy conservation", "https://nbpdcl.co.in/frmEnergyConservation.aspx"], ["फ़ॉर्म डाउनलोड", "Download forms", "https://nbpdcl.co.in/frmDownloadFormsO.aspx"], ["संबद्ध साइटें", "Associated sites", "https://nbpdcl.co.in/frmAssociatedSites.aspx"], ["फ़ोन निर्देशिका", "Phone directory", "https://nbpdcl.co.in/frmHelplineNumbers.aspx"], ["संपर्क करें", "Contact us", "https://nbpdcl.co.in/frmContactUs.aspx"], ["गोपनीयता नीति", "Privacy policy", "https://nbpdcl.co.in/frmPrivacyPolicy.aspx"]]], ["सूचनाएँ व टेंडर", "Notices & tenders", [["सूचना पट्ट", "Notice board", "https://nbpdcl.co.in/frmDisNoticeBoard.aspx"], ["ई-प्रकाशन", "e-Publication", "https://nbpdcl.co.in/frmEpublication.aspx"], ["अधिसूचनाएँ", "Notifications", "https://nbpdcl.co.in/frmDisNotifications.aspx"], ["परिपत्र", "Circulars", "https://nbpdcl.co.in/frmDisCirculars.aspx"], ["सक्रिय टेंडर", "Active tenders", "https://nbpdcl.co.in/frmTenderList.aspx?Flag=1"], ["पुराने टेंडर", "Archive tenders", "https://nbpdcl.co.in/frmTenderList.aspx?Flag=2"], ["रद्द टेंडर", "Cancelled tenders", "https://nbpdcl.co.in/frmCancelTenderList.aspx"], ["ई-प्रोक्योरमेंट टेंडर", "e-Procurement tenders", "https://eproc2.bihar.gov.in/EPSV2Web/openarea/tenderListingPage.action#latestTenders"], ["वित्त व लेखा", "Finance & accounts", "https://nbpdcl.co.in/frmAccts.aspx"], ["मीडिया", "Media room", "https://nbpdcl.co.in/frmMediaListO.aspx"], ["नवीकरणीय ऊर्जा नीति 2025", "RE Policy 2025", "https://nbpdcl.co.in/RE_Policy/RE_Policy_2025.pdf"], ["MYVSY 2025", "MYVSY 2025", "https://nbpdcl.co.in/MYVSY2025/MYVSY2025.pdf"], ["REC — मुफ्त बिजली योजना EOI", "REC — Muft Bijli Yojana EOI", "https://recindia.nic.in/eoi-muft-bijli-yojana"]]], ["परियोजनाएँ", "Projects", [["पीएम सूर्य घर: मुफ्त बिजली योजना", "PM Surya Ghar: Muft Bijli Yojana", "https://pmsuryaghar.gov.in/"], ["हर घर बिजली", "HarGharBijli project", "https://nbpdcl.co.in/frmhgb.aspx"], ["रीकंडक्टरिंग परियोजना", "Reconductoring project", "https://nbpdcl.co.in/frmRCDProject.aspx"], ["ऊर्जा गीत (PDF)", "Urja Geet (PDF)", "https://nbpdcl.co.in/Download_pdf/Urja%20Geet.pdf"], ["ऊर्जा गीत (ऑडियो)", "Urja Geet (audio)", "https://nbpdcl.co.in/AudioFiles/Urja%20Mix%20Master-192.mp3"]]], ["कर्मचारी व विक्रेता", "Staff & vendors", [["कर्मचारी लॉग-इन", "Employee login", "https://nbpdcl.co.in/frmEmployeeLogin.aspx"], ["स्वीकृत विक्रेता सूची", "Approved vendor list", "https://nbpdcl.co.in/frmvendorList.aspx"], ["स्मार्ट मीटर वेंडर", "Smart meter vendors", "https://nbpdcl.co.in/sm_meter_vendor.aspx"], ["स्थानांतरण व पदस्थापन", "Transfers & postings", "https://nbpdcl.co.in/frmDisTransferPostings.aspx"], ["विभाग से जुड़े उपभोक्ता", "Consumers tagged with department", "https://nbpdcl.co.in/frmDeptWithMappedConIDs.aspx"], ["आंतरिक भर्ती नियम", "Internal recruitment rule", "https://nbpdcl.co.in/Images/internal_recruitment_rule.pdf"], ["APAR पोर्टल", "APAR portal", "http://apar.bsphcl.co.in"], ["APAR सूचना", "APAR notice", "https://nbpdcl.co.in/APAR_doc/NoticeAPAR.pdf"]]], ["पुराना / संग्रह", "Archive", [["BRGF परियोजना", "BRGF project", "https://nbpdcl.co.in/frmBRGFProject.aspx"], ["IPDS परियोजना", "IPDS project", "https://nbpdcl.co.in/frmIPDSProject.aspx"], ["DDUGJY परियोजना", "DDUGJY project", "https://nbpdcl.co.in/frmDDGJY.aspx"], ["साझा गूगल शीट", "Shared Google Sheet", "https://docs.google.com/spreadsheets/d/1ht9WeTGMGLSYKpQB09Uw7nmBMVA-l0Rr/edit?usp=sharing&ouid=117615569152737144401&rtpof=true&sd=true"]]]];
     const cols = COLS.map((c, ci) => ({ hStyle: "margin: 0 0 12px; font-size: 17px; color: " + PAL[ci % 7][1] + "; display: inline-block; background: " + PAL[ci % 7][0] + "; border-radius: 999px; padding: 4px 14px", head: c[li], links: c[2].map((x) => ({ label: x[li], href: x[2] })) }));
     const NH = ["https://nbpdcl.co.in/frmDisNoticeBoard.aspx", "https://nbpdcl.co.in/Images/TARIFF%20SCHEDULE%20FY%202026-27%2004.06.2026.pdf", "https://pmsuryaghar.gov.in", "https://nbpdcl.co.in/RE_Policy/RE_Policy_2025.pdf", "https://eproc2.bihar.gov.in/EPSV2Web/openarea/tenderListingPage.action#latestTenders"];
@@ -410,20 +411,20 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
     });
     const sel = this.state.panel;
     const order = ["pay", "out", "neu", "sub", "tar", "sol"];
-    const C = { pay: ["#e3f3ee", "#0b6b5c"], out: ["#fde9e7", "#b42318"], neu: ["#e7effd", "#1d4ed8"], sub: ["#fff1cc", "#8a5a00"], tar: ["#eee9fc", "#5b3fc4"], sol: ["#ffecd9", "#b45309"] };
+    const C = { pay: ["#e5effb", "#1d5fa8"], out: ["#fde9e7", "#b42318"], neu: ["#e3f3ee", "#0b6b5c"], sub: ["#fff1cc", "#8a5a00"], tar: ["#eee9fc", "#5b3fc4"], sol: ["#ffecd9", "#b45309"] };
     const tiles = order.map((id) => ({
       label: T.tiles[id][0], sub: T.tiles[id][1],
       isPay: id === "pay", isOut: id === "out", isNew: id === "neu", isSub: id === "sub", isTar: id === "tar", isSol: id === "sol",
       pick: () => this.setState({ panel: id }), tint: C[id][0], ink: C[id][1], isSel: sel === id,
-      style: "text-align: left; font-family: inherit; cursor: pointer; background: #ffffff; border: 2px solid " + (sel === id ? C[id][1] : "#e3e9e7") + "; box-shadow: " + (sel === id ? "0 0 0 4px " + C[id][0] : "none") + "; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; position: relative"
+      style: "text-align: left; font-family: inherit; cursor: pointer; background: #ffffff; border: 2px solid " + (sel === id ? C[id][1] : "#e3e8ef") + "; box-shadow: " + (sel === id ? "0 0 0 4px " + C[id][0] : "none") + "; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; position: relative; min-width: 0"
     }));
     const raw = T.panels[sel];
     const p = {
       title: raw.title, body: raw.body,
       steps: raw.steps.map((s, i) => ({ n: i + 1, text: s })),
-      actions: raw.actions.map((a) => ({ label: a[0], href: a[1], style: a[2] ? "background: #0b6b5c; color: #ffffff; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600" : "background: #ffffff; border: 1.5px solid #c9d6d2; color: #14232b; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 600" }))
+      actions: raw.actions.map((a) => ({ label: a[0], href: a[1], style: a[2] ? "background: #1d5fa8; color: #ffffff; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600" : "background: #ffffff; border: 1.5px solid #c9d4e2; color: #14232b; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 600" }))
     };
-    const on = "background: #0b6b5c; color: #ffffff; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-family: inherit; font-size: 14px; cursor: pointer; min-height: 34px";
+    const on = "background: #1d5fa8; color: #ffffff; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-family: inherit; font-size: 14px; cursor: pointer; min-height: 34px";
     const off = "background: transparent; color: #14232b; border: 0; border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 14px; cursor: pointer; min-height: 34px";
     return {
       t: T, cols, menu, tiles, p, menuCls: this.state.menuOpen ? "open" : "closed", menuExp: this.state.menuOpen ? "true" : "false", menuHint: this.state.menuOpen ? T.mClose : T.mOpen, toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }), hasSteps: p.steps.length > 0, ca: this.state.ca,

@@ -27,4 +27,4 @@ Draft redesign of the homepage of South Bihar Power Distribution Company Ltd (ht
 
 ## North Bihar (NBPDCL)
 
-- `nbpdcl/index.html` – the same design for North Bihar Power Distribution Company Ltd (https://nbpdcl.co.in), with NBPDCL's own menu, links, notices, logo, @SEVA_NBPDCL and the NBPDCL surrender page (https://wss.nbpdcl.co.in/surrender/).
+- `nbpdcl/index.html` – the same design, in a light blue theme (SBPDCL is light green), for North Bihar Power Distribution Company Ltd (https://nbpdcl.co.in), with NBPDCL's own menu, links, notices, logo, @SEVA_NBPDCL and the NBPDCL surrender page (https://wss.nbpdcl.co.in/surrender/).

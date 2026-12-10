@@ -21,6 +21,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 .sm:hover{background:#f2f7f5 !important}.smk:hover{background:#f2f7f5;color:#0b6b5c !important}
 .side-toggle{display:none}
 @media (max-width:899px){.side{flex:1 1 100% !important;padding:16px 16px 0 !important}.side-toggle{display:flex}.side-body.closed{display:none}}
+.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1180px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hd{font-family:'IBM Plex Sans','IBM Plex Sans Devanagari',sans-serif;font-weight:600 !important;letter-spacing:-0.3px}
 </style>
 <style>
@@ -218,7 +219,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
 <p style="margin: 4px 0 0; font-size: 16px; color: #50606b">{{t.svcSub}}</p>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<div class="tiles" style="display: grid; gap: 12px">
 <sc-for list="{{tiles}}" as="tile" hint-placeholder-count="6">
 <button type="button" class="tile" onClick="{{tile.pick}}" style="{{tile.style}}">
 <div style="width: 52px; height: 52px; border-radius: 16px; background: {{tile.tint}}; display: flex; align-items: center; justify-content: center">
@@ -415,7 +416,7 @@ input:focus{outline:3px solid #f4b000;outline-offset:1px;border-color:#0b6b5c !i
       label: T.tiles[id][0], sub: T.tiles[id][1],
       isPay: id === "pay", isOut: id === "out", isNew: id === "neu", isSub: id === "sub", isTar: id === "tar", isSol: id === "sol",
       pick: () => this.setState({ panel: id }), tint: C[id][0], ink: C[id][1], isSel: sel === id,
-      style: "text-align: left; font-family: inherit; cursor: pointer; background: #ffffff; border: 2px solid " + (sel === id ? C[id][1] : "#e3e9e7") + "; box-shadow: " + (sel === id ? "0 0 0 4px " + C[id][0] : "none") + "; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; position: relative"
+      style: "text-align: left; font-family: inherit; cursor: pointer; background: #ffffff; border: 2px solid " + (sel === id ? C[id][1] : "#e3e9e7") + "; box-shadow: " + (sel === id ? "0 0 0 4px " + C[id][0] : "none") + "; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; position: relative; min-width: 0"
     }));
     const raw = T.panels[sel];
     const p = {
