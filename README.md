@@ -1,0 +1,25 @@
+# SBPDCL Website – Draft Homepage
+
+Draft redesign of the homepage of South Bihar Power Distribution Company Ltd (https://www.sbpdcl.co.in).
+
+## What's here
+
+- `index.html` – the complete homepage in one self-contained file (HTML, CSS and JavaScript). No build step and no other files are needed: upload it to any web server.
+
+## Features
+
+- Light, colourful theme; IBM Plex Sans (English and Hindi)
+- English by default, with a हिंदी / English switch
+- Quick bill box, six service tiles with detail panels
+- "Give It Up for Bihar" campaign banner and header button (https://wss.sbpdcl.co.in/surrender/)
+- Latest notices, Suvidha Bihar app, help contacts (1912, @seva_sbpdcl)
+- Full site-map footer with every link from the current homepage, grouped into For consumers, Apps & portals, Information, Notices & tenders, Projects, Staff & vendors and Archive
+- Works on phones and desktops
+
+## Before going live
+
+1. Connect the quick-pay "Continue" button to the real bill-payment page (it shows a demo message now).
+2. Replace "Last updated: [date]" in the footer.
+3. If hosted on sbpdcl.co.in, the logo can point to `Images/SBLogo.jpg` instead of the full address.
+4. Check the three unlabelled Archive links (Google Sheet, bit.ly link, a.pdf).
+5. Set the server to open `index.html` as the home page.
